@@ -2,60 +2,63 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8">
-  <title>Berita Udinus</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Arsip Berita — UDINUS Dispatch</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23141413'/%3E%3Ctext x='6' y='23' font-size='18' font-family='serif' fill='%23f6f4ef'%3EU%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,700;1,6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <!-- Header -->
-  <header style="background-color: lightblue; text-align: center; padding: 10px;">
-    <h1><font color="blue">Berita Kampus UDINUS</font></h1>
-    <p><b><font color="orange">Update Informasi & Prestasi Mahasiswa</font></b></p>
+  <div class="edition-strip">
+    <div class="container edition-strip__inner">
+      <span class="mono-meta">ARSIP BERITA KAMPUS · UDINUS</span>
+      <div class="edition-strip__links">
+        <a href="index.html">← Kembali ke Newsroom</a>
+        <a href="konsultasi.html">Konsultasi Mahasiswa</a>
+      </div>
+    </div>
+  </div>
+
+  <header class="masthead">
+    <div class="container masthead__inner">
+      <div class="masthead__brand">
+        <span class="masthead__kicker">Redaksi &amp; Prestasi Mahasiswa</span>
+        <h1 class="masthead__title">ARSIP BERITA UDINUS</h1>
+        <p class="masthead__subtitle">Dokumentasi informasi akademik, wisuda, dan prestasi tingkat nasional</p>
+      </div>
+      <div class="masthead__actions">
+        <a class="btn btn--primary" href="index.html">Buka Newsroom Interaktif</a>
+      </div>
+    </div>
   </header>
 
-  <!-- Navigasi sederhana -->
-  <nav>
-    <table width="100%" bgcolor="cyan" cellspacing="0" cellpadding="10">
-      <tr align="center">
-        <td><a href="index.html">Menu</a></td>
-      </tr>
-    </table>
-  </nav>
-
-  <!-- Konten utama -->
-  <main style="padding: 20px;">
-    <h2>Berita Terbaru</h2>
-
-    <article>
-      <h3>Wisuda UDINUS 2025</h3>
-      <p align="justify">
-        Universitas Dian Nuswantoro melaksanakan wisuda periode 2025 dengan diikuti lebih dari 1.200 
-        wisudawan dari berbagai fakultas. Acara tersebut berlangsung meriah dengan suasana penuh 
-        kebanggaan, menandai langkah baru bagi para lulusan menuju dunia profesional. Dalam kesempatan itu, 
-        Rektor Udinus juga menegaskan komitmen kampus untuk terus mencetak generasi unggul yang 
-        adaptif terhadap perkembangan teknologi dan industri digital.
-      </p>
-    </article>
-
-    <article>
-      <h3>Mahasiswa UDINUS Juara Nasional E-Sport</h3>
-      <p align="justify">
-        Tim e-Sport Udinus berhasil meraih juara 1 dalam kompetisi nasional E-Sport Championship 2025, 
-        mengharumkan nama universitas di kancah nasional. Prestasi ini diraih setelah melalui babak 
-        penyisihan yang ketat, menghadapi ratusan tim dari berbagai perguruan tinggi di Indonesia. 
-        Kemenangan tersebut menjadi bukti nyata bahwa mahasiswa Udinus tidak hanya unggul dalam 
-        bidang akademik, tetapi juga mampu berprestasi di dunia e-sport yang kini semakin berkembang 
-        pesat. Pihak kampus memberikan apresiasi tinggi kepada tim e-sport Udinus atas kerja keras, 
-        kekompakan, dan semangat sportivitas yang ditunjukkan selama kompetisi berlangsung. Ke depan, 
-        Udinus berencana untuk terus mendukung kegiatan e-sport melalui fasilitas pelatihan dan 
-        kompetisi internal agar semakin banyak mahasiswa yang dapat menyalurkan minat dan bakatnya 
-        di bidang digital gaming.
-      </p>
-    </article>
+  <main class="container subpage-wrap">
+    <div class="subpage-card" style="display:flex;flex-direction:column;gap:1.5rem;">
+      <article>
+        <span class="tag">EVENTS · WISUDA</span>
+        <h2 style="font-family:var(--font-serif);font-size:1.7rem;margin:0.5rem 0;">Wisuda UDINUS 2025</h2>
+        <p style="margin:0;color:var(--ink-secondary);">
+          Universitas Dian Nuswantoro melaksanakan wisuda periode 2025 dengan diikuti lebih dari 1.200 wisudawan dari berbagai fakultas. Acara tersebut berlangsung meriah dengan suasana penuh kebanggaan, menandai langkah baru bagi para lulusan menuju dunia profesional. Rektor UDINUS menegaskan komitmen kampus untuk terus mencetak generasi unggul yang adaptif terhadap perkembangan teknologi dan industri digital.
+        </p>
+      </article>
+      <hr style="border:none;border-top:1px solid var(--rule-soft);margin:0;">
+      <article>
+        <span class="tag tag--navy">CAMPUS TECH · E-SPORT</span>
+        <h2 style="font-family:var(--font-serif);font-size:1.7rem;margin:0.5rem 0;">Mahasiswa UDINUS Juara Nasional E-Sport</h2>
+        <p style="margin:0;color:var(--ink-secondary);">
+          Tim e-Sport UDINUS berhasil meraih juara 1 dalam kompetisi nasional E-Sport Championship 2025, mengharumkan nama universitas di kancah nasional. Prestasi ini diraih setelah melalui babak penyisihan ketat melawan ratusan tim perguruan tinggi di Indonesia. Ke depan, UDINUS terus mendukung kegiatan e-sport melalui fasilitas pelatihan terarah dan kompetisi internal mahasiswa.
+        </p>
+      </article>
+    </div>
   </main>
 
-  <!-- Footer -->
-  <footer style="text-align: center; margin-top: 20px;">
-    <hr>
-    <p>&copy; 2025 - A12.2024.07163 - Sultan Hafidz</p>
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <strong>UDINUS Dispatch</strong>
+      <span class="mono-meta">&copy; 2025 · A12.2024.07163 · Sultan Hafidz</span>
+    </div>
   </footer>
 </body>
 </html>
