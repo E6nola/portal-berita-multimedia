@@ -3,62 +3,209 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Arsip Berita — UDINUS Dispatch</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23141413'/%3E%3Ctext x='6' y='23' font-size='18' font-family='serif' fill='%23f6f4ef'%3EU%3C/text%3E%3C/svg%3E">
+  <title>Arsip Berita | UDINUS Dispatch</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230A0A0A'/%3E%3Ccircle cx='16' cy='16' r='8' fill='%23F8D028'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,700;1,6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..600&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
-<body>
-  <div class="edition-strip">
-    <div class="container edition-strip__inner">
-      <span class="mono-meta">ARSIP BERITA KAMPUS · UDINUS</span>
-      <div class="edition-strip__links">
-        <a href="index.html">← Kembali ke Newsroom</a>
-        <a href="konsultasi.html">Konsultasi Mahasiswa</a>
-      </div>
-    </div>
+<body data-page="archive">
+  <a href="#mainContent" class="sn-skip-link">Langsung ke konten artikel</a>
+
+  <div class="sn-progress-track" aria-hidden="true">
+    <div class="sn-progress-bar" id="readingProgressBar"></div>
   </div>
 
-  <header class="masthead">
-    <div class="container masthead__inner">
-      <div class="masthead__brand">
-        <span class="masthead__kicker">Redaksi &amp; Prestasi Mahasiswa</span>
-        <h1 class="masthead__title">ARSIP BERITA UDINUS</h1>
-        <p class="masthead__subtitle">Dokumentasi informasi akademik, wisuda, dan prestasi tingkat nasional</p>
-      </div>
-      <div class="masthead__actions">
-        <a class="btn btn--primary" href="index.html">Buka Newsroom Interaktif</a>
+  <header class="sn-masthead">
+    <div class="sn-container sn-masthead__bar">
+      <a href="index.html" class="sn-brand" aria-label="UDINUS Dispatch Beranda">
+        <span class="sn-brand__serif">UDINUS</span>
+        <span class="sn-solar-mark" aria-hidden="true"></span>
+        <span class="sn-brand__sans">DISPATCH</span>
+      </a>
+
+      <nav class="sn-nav" aria-label="Navigasi Utama">
+        <a href="index.html" class="sn-nav__link">Newsroom</a>
+        <a href="berita.html" class="sn-nav__link" aria-current="page">
+          <span class="sn-dot sn-dot--solar" aria-hidden="true"></span>
+          <span>Arsip Berita</span>
+        </a>
+        <a href="konsultasi.html" class="sn-nav__link">Konsultasi</a>
+      </nav>
+
+      <div class="sn-masthead__actions">
+        <a href="index.html" class="sn-btn sn-btn--ghost">
+          <span>Tersimpan</span>
+          <span class="sn-count-disc" id="archiveBookmarkCount">0</span>
+        </a>
+        <a href="konsultasi.html" class="sn-btn sn-btn--solar">Kirim Naskah</a>
       </div>
     </div>
   </header>
 
-  <main class="container subpage-wrap">
-    <div class="subpage-card" style="display:flex;flex-direction:column;gap:1.5rem;">
-      <article>
-        <span class="tag">EVENTS · WISUDA</span>
-        <h2 style="font-family:var(--font-serif);font-size:1.7rem;margin:0.5rem 0;">Wisuda UDINUS 2025</h2>
-        <p style="margin:0;color:var(--ink-secondary);">
-          Universitas Dian Nuswantoro melaksanakan wisuda periode 2025 dengan diikuti lebih dari 1.200 wisudawan dari berbagai fakultas. Acara tersebut berlangsung meriah dengan suasana penuh kebanggaan, menandai langkah baru bagi para lulusan menuju dunia profesional. Rektor UDINUS menegaskan komitmen kampus untuk terus mencetak generasi unggul yang adaptif terhadap perkembangan teknologi dan industri digital.
-        </p>
-      </article>
-      <hr style="border:none;border-top:1px solid var(--rule-soft);margin:0;">
-      <article>
-        <span class="tag tag--navy">CAMPUS TECH · E-SPORT</span>
-        <h2 style="font-family:var(--font-serif);font-size:1.7rem;margin:0.5rem 0;">Mahasiswa UDINUS Juara Nasional E-Sport</h2>
-        <p style="margin:0;color:var(--ink-secondary);">
-          Tim e-Sport UDINUS berhasil meraih juara 1 dalam kompetisi nasional E-Sport Championship 2025, mengharumkan nama universitas di kancah nasional. Prestasi ini diraih setelah melalui babak penyisihan ketat melawan ratusan tim perguruan tinggi di Indonesia. Ke depan, UDINUS terus mendukung kegiatan e-sport melalui fasilitas pelatihan terarah dan kompetisi internal mahasiswa.
-        </p>
-      </article>
-    </div>
+  <main id="mainContent">
+    <!-- Swiss Magazine 2 / 7 / 3 Longform Reader (Blueprint Page 51) -->
+    <section class="sn-magazine-wrap" aria-label="Pembaca Artikel Panjang">
+      <div class="sn-container">
+        <div class="sn-magazine-grid">
+          <!-- Left 2 cols: Sticky Hairline Article Index -->
+          <aside class="sn-chapter-rail" aria-labelledby="chapterIndexHeading">
+            <h2 id="chapterIndexHeading" class="sn-chapter-rail__head">Indeks Edisi</h2>
+            <ol class="sn-chapter-list" id="archiveChapterList"></ol>
+          </aside>
+
+          <!-- Center 7 cols: Monumental Longform Prose (<= 65ch, >= 16px) -->
+          <article class="sn-longform" id="longformArticle">
+            <h1 class="sn-longform__title" id="lfTitle">Wisuda UDINUS 2025 Kukuhkan 1.200+ Lulusan Siap Industri Digital</h1>
+
+            <div class="sn-longform__byline sn-meta-cluster">
+              <span class="sn-category-chip sn-category-chip--solar" id="lfCategory">Events</span>
+              <span id="lfAuthor">Meja Redaksi Kampus</span>
+              <span id="lfDate">14 Nov 2025</span>
+              <span id="lfReadTime">2 mnt baca</span>
+            </div>
+
+            <div class="sn-longform__toolbar">
+              <div class="sn-font-controls" role="group" aria-label="Ukuran Huruf Baca">
+                <span class="sn-ui-micro sn-section-meta">Teks</span>
+                <button type="button" class="sn-circle-disc" data-font-scale="1rem" aria-pressed="false" aria-label="Ukuran teks standar 16 piksel">S</button>
+                <button type="button" class="sn-circle-disc is-active" data-font-scale="1.0625rem" aria-pressed="true" aria-label="Ukuran teks sedang 17 piksel">M</button>
+                <button type="button" class="sn-circle-disc" data-font-scale="1.1875rem" aria-pressed="false" aria-label="Ukuran teks besar 19 piksel">L</button>
+              </div>
+              <div class="sn-lead-story__actions">
+                <button type="button" class="sn-btn sn-btn--ghost sn-btn--bookmark" id="lfBookmarkBtn">Simpan Artikel</button>
+                <button type="button" class="sn-btn sn-btn--ink" id="lfShareBtn">Salin Tautan</button>
+              </div>
+            </div>
+
+            <figure class="sn-longform__media" id="lfMediaWrap" style="margin-inline:0;">
+              <div class="sn-media-frame sn-media-frame--article" id="lfMediaFrame">
+                <img src="img/UDINUS-KEDIRI-4-3-scaled.jpg" alt="Gedung Kampus Universitas Dian Nuswantoro" width="2560" height="1920" fetchpriority="high">
+                <span class="sn-edge-tag" id="lfEdgeTag" aria-hidden="true">ARSIP · EVENTS</span>
+              </div>
+              <figcaption class="sn-longform__caption" id="lfCaption">
+                Dokumentasi Kampus Universitas Dian Nuswantoro · Semarang &amp; PSDKU Kediri
+              </figcaption>
+            </figure>
+
+            <div class="sn-prose" id="lfBody">
+              <p>
+                Universitas Dian Nuswantoro melaksanakan wisuda periode 2025 dengan diikuti lebih dari 1.200 wisudawan dari Fakultas Teknologi Cerdas (FTC), Fakultas Ekonomi dan Bisnis, Fakultas Teknik, Fakultas Kesehatan, serta Fakultas Ilmu Budaya.
+              </p>
+              <p>
+                Dalam pidato pengukuhannya, pimpinan universitas menegaskan komitmen kurikulum berbasis proyek nyata agar lulusan tidak hanya menguasai teori akademik, tetapi juga adaptif terhadap otomasi industri dan ekosistem digital nasional.
+              </p>
+              <p>
+                Sejumlah lulusan terbaik turut memamerkan karya tugas akhir mulai dari sistem pemantauan infrastruktur kampus berbasis sensor hingga aplikasi layanan publik berbasis web responsif.
+              </p>
+            </div>
+
+            <blockquote class="sn-inline-quote" id="lfQuote">
+              <p id="lfQuoteText">"Pendidikan tinggi di Fakultas Teknologi Cerdas (FTC) dirancang agar setiap lulusan membawa portofolio sistem nyata sebelum memasuki dunia profesional."</p>
+              <cite id="lfQuoteCite">
+                <span class="sn-dot sn-dot--solar" aria-hidden="true"></span>
+                <span>Laporan Khusus Wisuda UDINUS 2025</span>
+              </cite>
+            </blockquote>
+          </article>
+
+          <!-- Right 3 cols: Editorial Marginalia & Vertical Metadata Spine -->
+          <aside class="sn-marginalia" aria-label="Catatan Tepi Redaksi">
+            <div class="sn-marginalia__spine">
+              <div class="sn-marginalia__box">
+                <h3>Meja Redaksi</h3>
+                <p>UDINUS Dispatch · Fakultas Teknologi Cerdas (FTC), Universitas Dian Nuswantoro.</p>
+              </div>
+              <span class="sn-vertical-rl sn-ui-micro sn-tabular sn-section-meta" id="lfVerticalMeta" aria-hidden="true">EDISI 2025 · ARSIP</span>
+            </div>
+
+            <dl class="sn-spec-list">
+              <div class="sn-spec-list__row">
+                <dt>Status</dt>
+                <dd><span class="sn-dot sn-dot--ink" aria-hidden="true"></span> Terverifikasi</dd>
+              </div>
+              <div class="sn-spec-list__row">
+                <dt>Rubrik</dt>
+                <dd id="lfSideCategory">Events</dd>
+              </div>
+              <div class="sn-spec-list__row">
+                <dt>Terbit</dt>
+                <dd id="lfSideDate">14 Nov 2025</dd>
+              </div>
+              <div class="sn-spec-list__row">
+                <dt>Lokasi</dt>
+                <dd>Semarang &amp; Kediri</dd>
+              </div>
+            </dl>
+
+            <div class="sn-marginalia__box">
+              <h3>Catatan Marginalia</h3>
+              <ol class="sn-footnote-list" id="lfFootnotes">
+                <li><span class="sn-footnote-code">[01]</span> Fakultas Teknologi Cerdas (FTC) menaungi program studi Sistem Informasi, Teknik Informatika, dan bidang rekayasa digital terkait.</li>
+                <li><span class="sn-footnote-code">[02]</span> Seluruh arsip berita tersinkronisasi dengan daftar simpan lokal pada browser pembaca.</li>
+              </ol>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Complete Archive Digest (All Stories including Wisuda 2025 & Juara Nasional E-Sport) -->
+    <section class="sn-section" aria-labelledby="archiveAllHeading">
+      <div class="sn-container">
+        <div class="sn-section-head">
+          <h2 id="archiveAllHeading" class="sn-section-title">Seluruh Arsip Edisi Kampus</h2>
+          <span class="sn-ui-micro sn-tabular sn-section-meta">Pilih artikel untuk dimuat di kolom baca</span>
+        </div>
+
+        <div class="sn-archive-digest" id="archiveDigestGrid"></div>
+      </div>
+    </section>
+
+    <!-- Bottom Sunburst Yellow Dispatch CTA -->
+    <section class="sn-solar-dispatch" data-surface="solar" aria-labelledby="archiveCtaHeading">
+      <div class="sn-container sn-solar-dispatch__grid">
+        <div>
+          <h2 id="archiveCtaHeading" class="sn-solar-dispatch__title">Kirim Liputan atau Prestasi Mahasiswa</h2>
+          <p class="sn-solar-dispatch__desc">
+            Tim redaksi menerima rilisan kegiatan UKM, publikasi riset Fakultas Teknologi Cerdas (FTC), serta agenda seminar kampus untuk dimuat pada edisi berikutnya.
+          </p>
+        </div>
+        <div class="sn-lead-story__actions">
+          <a href="konsultasi.html" class="sn-btn sn-btn--ink">
+            <span>Buka Formulir Redaksi</span>
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="square" aria-hidden="true">
+              <line x1="3" y1="13" x2="13" y2="3"></line>
+              <polyline points="5,3 13,3 13,11"></polyline>
+            </svg>
+          </a>
+          <a href="index.html" class="sn-btn sn-btn--white">Kembali ke Newsroom</a>
+        </div>
+      </div>
+    </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="container site-footer__inner">
-      <strong>UDINUS Dispatch</strong>
-      <span class="mono-meta">&copy; 2025 · A12.2024.07163 · Sultan Hafidz</span>
+  <footer class="sn-footer">
+    <div class="sn-container sn-footer__inner">
+      <div class="sn-footer__brand">
+        <span class="sn-brand__serif">UDINUS</span>
+        <span class="sn-solar-mark" aria-hidden="true"></span>
+        <span class="sn-ui-micro">Arsip Berita Kampus</span>
+      </div>
+      <div class="sn-footer__links">
+        <a href="index.html">Newsroom</a>
+        <a href="berita.html">Arsip Berita</a>
+        <a href="konsultasi.html">Konsultasi</a>
+      </div>
+      <div class="sn-footer__colophon">
+        Muhammad Sultan Hafidz Herawan · A12.2024.07163 · S1 Sistem Informasi · Fakultas Teknologi Cerdas (FTC) · UDINUS
+      </div>
     </div>
   </footer>
+
+  <div class="sn-toast hidden" id="toastNotice" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
 </body>
 </html>

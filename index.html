@@ -3,255 +3,481 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>UDINUS Dispatch — Campus &amp; Tech Newsroom</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23141413'/%3E%3Ctext x='6' y='23' font-size='18' font-family='serif' fill='%23f6f4ef'%3EU%3C/text%3E%3C/svg%3E">
+  <title>UDINUS Dispatch | Portal Berita &amp; Multimedia Kampus</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230A0A0A'/%3E%3Ccircle cx='16' cy='16' r='8' fill='%23F8D028'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,700;1,6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..600&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
-<body>
-  <div class="edition-strip">
-    <div class="container edition-strip__inner">
-      <span class="mono-meta">VOL. XXXVI · EDISI KAMPUS &amp; TEKNOLOGI</span>
-      <span class="mono-meta" id="todayDate">SEMARANG · UNIVERSITAS DIAN NUSWANTORO</span>
-      <div class="edition-strip__links">
-        <a href="berita.html">Arsip Berita</a>
-        <a href="konsultasi.html">Halaman Konsultasi</a>
-      </div>
-    </div>
-  </div>
+<body data-page="newsroom">
+  <a href="#mainContent" class="sn-skip-link">Langsung ke konten utama</a>
 
-  <header class="masthead">
-    <div class="container masthead__inner">
-      <div class="masthead__brand">
-        <span class="masthead__kicker">For a Better Future · Est. 1990</span>
-        <h1 class="masthead__title">UDINUS DISPATCH</h1>
-        <p class="masthead__subtitle">Campus &amp; Technology Broadsheet — Fakultas Ilmu Komputer &amp; Komunitas Akademik</p>
-      </div>
-      <div class="masthead__actions">
-        <button type="button" class="btn btn--outline" id="bookmarkFilterBtn" aria-pressed="false">
+  <header class="sn-masthead">
+    <div class="sn-container sn-masthead__bar">
+      <a href="index.html" class="sn-brand" aria-label="UDINUS Dispatch Beranda">
+        <span class="sn-brand__serif">UDINUS</span>
+        <span class="sn-solar-mark" aria-hidden="true"></span>
+        <span class="sn-brand__sans">DISPATCH</span>
+      </a>
+
+      <nav class="sn-nav" aria-label="Navigasi Utama">
+        <a href="index.html" class="sn-nav__link" aria-current="page">
+          <span class="sn-dot sn-dot--solar" aria-hidden="true"></span>
+          <span>Newsroom</span>
+        </a>
+        <a href="berita.html" class="sn-nav__link">Arsip Berita</a>
+        <a href="konsultasi.html" class="sn-nav__link">Konsultasi</a>
+      </nav>
+
+      <div class="sn-masthead__actions">
+        <button type="button" class="sn-btn sn-btn--ghost" id="bookmarkFilterBtn" aria-pressed="false">
           <span>Tersimpan</span>
-          <span class="badge-count" id="bookmarkCount">0</span>
+          <span class="sn-count-disc" id="bookmarkCount">0</span>
         </button>
-        <button type="button" class="btn btn--primary" id="openDrawerBtn">
-          Kirim Naskah / Konsultasi
-        </button>
+        <a href="konsultasi.html" class="sn-btn sn-btn--solar">Kirim Naskah</a>
       </div>
     </div>
 
-    <nav class="main-nav" aria-label="Navigasi Utama">
-      <div class="container main-nav__inner">
-        <div class="filter-bar" role="tablist" aria-label="Filter Kategori">
-          <button type="button" class="filter-pill is-active" data-category="All" role="tab" aria-selected="true">All</button>
-          <button type="button" class="filter-pill" data-category="Campus Tech" role="tab" aria-selected="false">Campus Tech</button>
-          <button type="button" class="filter-pill" data-category="Data & AI" role="tab" aria-selected="false">Data &amp; AI</button>
-          <button type="button" class="filter-pill" data-category="Systems" role="tab" aria-selected="false">Systems</button>
-          <button type="button" class="filter-pill" data-category="Events" role="tab" aria-selected="false">Events</button>
+    <div class="sn-utility-strip">
+      <div class="sn-container sn-utility-strip__inner">
+        <div class="sn-filter-tabs" role="tablist" aria-label="Filter Kategori Berita">
+          <button type="button" class="sn-filter-tab is-active" data-category="All" role="tab" aria-selected="true">Semua</button>
+          <button type="button" class="sn-filter-tab" data-category="Campus Tech" role="tab" aria-selected="false">Campus Tech</button>
+          <button type="button" class="sn-filter-tab" data-category="Data & AI" role="tab" aria-selected="false">Data &amp; AI</button>
+          <button type="button" class="sn-filter-tab" data-category="Systems" role="tab" aria-selected="false">Systems</button>
+          <button type="button" class="sn-filter-tab" data-category="Events" role="tab" aria-selected="false">Events</button>
         </div>
 
-        <label class="search-box" for="headlineSearch">
-          <span class="sr-only">Cari berita</span>
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <circle cx="11" cy="11" r="8"></circle>
-            <path d="m21 21-4.35-4.35"></path>
-          </svg>
-          <input type="search" id="headlineSearch" placeholder="Cari judul, topik, atau penulis...">
-        </label>
+        <div class="sn-search-bar">
+          <label class="sn-search-field" for="headlineSearch">
+            <span class="sr-only">Cari judul, topik, atau penulis berita</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="square" aria-hidden="true">
+              <circle cx="11" cy="11" r="7.5"></circle>
+              <line x1="16.5" y1="16.5" x2="21.5" y2="21.5"></line>
+            </svg>
+            <input type="search" id="headlineSearch" placeholder="Cari berita, topik, penulis...">
+          </label>
+          <span class="sn-ui-micro sn-tabular sn-edition-stamp" id="todayDate">VOL. XXXVI · FTC UDINUS</span>
+        </div>
       </div>
-    </nav>
+    </div>
   </header>
 
-  <main class="container main-content">
-    <section class="lead-section" aria-labelledby="lead-heading" id="leadSection">
-      <div class="section-rule">
-        <span class="section-rule__label">LAPORAN UTAMA</span>
-        <span class="section-rule__meta mono-meta" id="articleResultMeta">Menampilkan semua berita</span>
-      </div>
-      <div id="featuredContainer"></div>
-    </section>
-
-    <section class="editorial-section" aria-labelledby="grid-heading">
-      <div class="section-rule">
-        <h2 id="grid-heading" class="section-rule__label">REDAKSI &amp; SOROTAN KAMPUS</h2>
-        <span class="section-rule__meta mono-meta">KLIK ARTIKEL UNTUK MEMBACA PENUH</span>
-      </div>
-      <div class="editorial-grid" id="editorialGrid"></div>
-      <div class="empty-state hidden" id="emptyState">
-        <p>Tidak ada berita yang cocok dengan filter atau kata kunci Anda.</p>
-        <button type="button" class="btn btn--outline" id="resetFiltersBtn">Reset Filter</button>
-      </div>
-    </section>
-
-    <section class="multimedia-section" id="multimedia" aria-labelledby="video-heading">
-      <div class="section-rule">
-        <h2 id="video-heading" class="section-rule__label">MULTIMEDIA SPOTLIGHT</h2>
-        <span class="section-rule__meta mono-meta">ARSIP AUDIOVISUAL KAMPUS</span>
-      </div>
-
-      <div class="spotlight-card">
-        <div class="spotlight-media">
-          <video id="campusVideo" controls preload="metadata" poster="img/UDINUS-KEDIRI-4-3-scaled.jpg">
-            <source src="video/Hymne%20Dian%20Nuswantoro%20-%20Usman%20Sudibyo%20(144p,%20h264).mp4" type="video/mp4">
-            Browser Anda tidak mendukung pemutar video HTML5.
-          </video>
-        </div>
-        <div class="spotlight-info">
-          <span class="tag tag--navy">VIDEO DOKUMENTER</span>
-          <h3>Hymne Universitas Dian Nuswantoro</h3>
-          <p class="spotlight-desc">
-            Komposisi resmi karya Usman Sudibyo yang mengiringi prosesi wisuda, pengukuhan mahasiswa baru, serta momentum akademik di lingkungan UDINUS sejak berdiri pada 13 November 1990.
-          </p>
-          <div class="playback-controls" aria-label="Kecepatan Putar Video">
-            <span class="mono-meta">KECEPATAN:</span>
-            <button type="button" class="speed-btn is-active" data-speed="1">1.0x</button>
-            <button type="button" class="speed-btn" data-speed="1.25">1.25x</button>
-            <button type="button" class="speed-btn" data-speed="1.5">1.5x</button>
+  <main id="mainContent">
+    <!-- Band 1: Phi 61.8% : 38.2% Broadsheet Front Page Fold -->
+    <section class="sn-broadsheet-fold" id="leadSection" aria-label="Laporan Utama dan Indeks Berita">
+      <div class="sn-container">
+        <div class="sn-phi-grid">
+          <div class="sn-lead-story" id="featuredContainer">
+            <article>
+              <div class="sn-media-frame sn-media-frame--lead">
+                <img src="img/UDINUS-KEDIRI-4-3-scaled.jpg" alt="Gedung Kampus Universitas Dian Nuswantoro" width="2560" height="1920" fetchpriority="high">
+                <span class="sn-edge-tag" aria-hidden="true">EDISI 36 · EVENTS</span>
+              </div>
+              <div class="sn-lead-story__body">
+                <h1 class="sn-lead-story__title">Wisuda UDINUS 2025 Kukuhkan 1.200+ Lulusan Siap Industri Digital</h1>
+                <p class="sn-lead-story__excerpt">
+                  Universitas Dian Nuswantoro menggelar prosesi wisuda lintas fakultas termasuk Fakultas Teknologi Cerdas (FTC) yang diarahkan menjawab kebutuhan rekayasa perangkat lunak, analitik data, dan ekosistem kreatif.
+                </p>
+                <div class="sn-lead-story__footer">
+                  <div class="sn-meta-cluster">
+                    <span class="sn-category-chip sn-category-chip--solar">Events</span>
+                    <span>Meja Redaksi Kampus</span>
+                    <span>14 Nov 2025</span>
+                    <span>2 mnt baca</span>
+                  </div>
+                  <div class="sn-lead-story__actions">
+                    <button type="button" class="sn-btn sn-btn--ghost sn-btn--bookmark" data-bookmark-id="wisuda-udinus-2025">Simpan</button>
+                    <button type="button" class="sn-btn sn-btn--solar" data-read-id="wisuda-udinus-2025">Baca Laporan</button>
+                    <a class="sn-btn sn-btn--ghost" href="berita.html?id=wisuda-udinus-2025">Edisi Penuh</a>
+                  </div>
+                </div>
+              </div>
+            </article>
           </div>
-          <dl class="spotlight-specs">
-            <div>
-              <dt>Lokasi Kampus</dt>
-              <dd>Semarang &amp; PSDKU Kediri</dd>
+
+          <aside class="sn-index-rail" aria-labelledby="breakingIndexHeading">
+            <div class="sn-index-rail__head">
+              <h2 id="breakingIndexHeading" class="sn-index-rail__heading">Terkini di Redaksi</h2>
+              <span class="sn-ui-micro sn-tabular sn-section-meta" id="articleResultMeta">6 laporan aktif</span>
             </div>
-            <div>
-              <dt>Format Arsip</dt>
-              <dd>HTML5 MP4 (H.264)</dd>
+            <ol class="sn-index-list" id="breakingIndexList"></ol>
+            <div class="sn-index-rail__foot">
+              <a href="berita.html" class="sn-text-link">
+                <span>Buka Seluruh Arsip Berita</span>
+                <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="square" aria-hidden="true">
+                  <line x1="3" y1="13" x2="13" y2="3"></line>
+                  <polyline points="5,3 13,3 13,11"></polyline>
+                </svg>
+              </a>
             </div>
-            <div>
-              <dt>Motto Institusi</dt>
-              <dd>For a Better Future</dd>
-            </div>
-          </dl>
+          </aside>
         </div>
       </div>
     </section>
 
-    <section class="campus-directory" id="profil" aria-labelledby="directory-heading">
-      <div class="section-rule">
-        <h2 id="directory-heading" class="section-rule__label">DIREKTORI AKADEMIK &amp; KONTRIBUSI</h2>
-        <span class="section-rule__meta mono-meta">FAKULTAS &amp; PROGRAM STUDI</span>
-      </div>
-      <div class="directory-grid">
-        <div class="directory-card">
-          <h3>Profil Singkat Universitas</h3>
-          <p>
-            Berdiri sejak 13 November 1990 di Kota Semarang, Universitas Dian Nuswantoro memadukan ilmu pengetahuan, teknologi, dan kewirausahaan melalui Fakultas Ilmu Komputer, Ekonomi &amp; Bisnis, Teknik, Kesehatan, serta Ilmu Budaya.
-          </p>
-          <p class="directory-link-row">
-            <a href="https://id.wikipedia.org/wiki/Universitas_Dian_Nuswantoro" target="_blank" rel="noopener noreferrer">Referensi Institusi →</a>
-          </p>
+    <!-- Band 2: 3-Column 1px Hairline Editorial & Multimedia Grid -->
+    <section class="sn-section" aria-labelledby="gridHeading">
+      <div class="sn-container">
+        <div class="sn-section-head">
+          <h2 id="gridHeading" class="sn-section-title">Redaksi &amp; Sorotan Kampus</h2>
+          <span class="sn-ui-micro sn-tabular sn-section-meta" id="gridCountMeta">Kuratasi Liputan Akademik</span>
         </div>
-        <div class="directory-card">
-          <h3>Program Studi Unggulan</h3>
-          <div class="table-wrap">
-            <table class="broadsheet-table">
-              <thead>
-                <tr>
-                  <th>No</th>
-                  <th>Program Studi</th>
-                  <th>Jenjang</th>
-                  <th>Gelar</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr><td>01</td><td>Sistem Informasi</td><td>Sarjana (S1)</td><td>S.Kom</td></tr>
-                <tr><td>02</td><td>Teknik Informatika</td><td>Sarjana (S1)</td><td>S.Kom</td></tr>
-                <tr><td>03</td><td>Manajemen</td><td>Sarjana (S1)</td><td>S.M</td></tr>
-              </tbody>
-            </table>
+
+        <div class="sn-editorial-grid" id="editorialGrid"></div>
+
+        <div class="sn-empty-state hidden" id="emptyState" role="status" aria-live="polite">
+          <div class="sn-ring-emblem" aria-hidden="true"></div>
+          <h3 class="sn-empty-state__title">Tidak ada berita yang cocok</h3>
+          <p class="sn-empty-state__desc">
+            Filter kategori, kata kunci pencarian, atau daftar simpan Anda belum menampilkan laporan. Atur ulang filter untuk kembali ke edisi lengkap.
+          </p>
+          <button type="button" class="sn-btn sn-btn--solar" id="resetFiltersBtn">Reset Filter</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Band 3: Stone Mist Editorial Pull-Quote & Institutional Highlight Band -->
+    <section class="sn-stone-band" data-surface="stone" aria-label="Sorotan Redaksi Institusi">
+      <div class="sn-stone-band__ring" aria-hidden="true"></div>
+      <div class="sn-container sn-stone-band__grid">
+        <blockquote class="sn-pullquote">
+          <div class="sn-pullquote__marker">
+            <span class="sn-dot sn-dot--solar" aria-hidden="true"></span>
+            <span>Catatan Redaksi · Edisi 2025</span>
+          </div>
+          <p class="sn-pullquote__text">
+            "Kurikulum berbasis proyek nyata di Fakultas Teknologi Cerdas (FTC) mendorong mahasiswa membangun sistem digital yang terukur, terbuka, dan relevan bagi publik."
+          </p>
+          <cite class="sn-pullquote__cite">
+            Dewan Redaksi UDINUS Dispatch · Semarang &amp; PSDKU Kediri
+          </cite>
+        </blockquote>
+
+        <div class="sn-facts-stack" aria-label="Ringkasan Institusi">
+          <div class="sn-fact-row">
+            <span class="sn-fact-row__num">1990</span>
+            <span class="sn-fact-row__label">Berdiri 13 November · Semarang</span>
+          </div>
+          <div class="sn-fact-row">
+            <span class="sn-fact-row__num">1.200+</span>
+            <span class="sn-fact-row__label">Wisudawan Periode 2025</span>
+          </div>
+          <div class="sn-fact-row">
+            <span class="sn-fact-row__num">FTC</span>
+            <span class="sn-fact-row__label">Fakultas Teknologi Cerdas</span>
           </div>
         </div>
+      </div>
+    </section>
+
+    <!-- Band 4: Multimedia Spotlight (HTML5 Video Archive) -->
+    <section class="sn-section" id="multimedia" aria-labelledby="videoHeading">
+      <div class="sn-container">
+        <div class="sn-section-head">
+          <h2 id="videoHeading" class="sn-section-title">Arsip Multimedia Kampus</h2>
+          <span class="sn-ui-micro sn-tabular sn-section-meta">Pemutar HTML5 MP4 · H.264</span>
+        </div>
+
+        <div class="sn-multimedia-grid">
+          <div class="sn-video-stage">
+            <video id="campusVideo" controls preload="metadata" poster="img/UDINUS-KEDIRI-4-3-scaled.jpg">
+              <source src="video/Hymne%20Dian%20Nuswantoro%20-%20Usman%20Sudibyo%20(144p,%20h264).mp4" type="video/mp4">
+              Browser Anda tidak mendukung pemutar video HTML5.
+            </video>
+            <span class="sn-edge-tag" aria-hidden="true">ARSIP 1990 · MP4</span>
+          </div>
+
+          <div class="sn-multimedia-colophon">
+            <h3 class="sn-multimedia-colophon__title">Hymne Universitas Dian Nuswantoro</h3>
+            <p class="sn-multimedia-colophon__desc">
+              Komposisi resmi karya Usman Sudibyo yang mengiringi prosesi wisuda, pengukuhan mahasiswa baru, serta momentum akademik di lingkungan UDINUS sejak berdiri pada 13 November 1990.
+            </p>
+
+            <div class="sn-speed-row" role="group" aria-label="Kecepatan Putar Video">
+              <span class="sn-ui-micro sn-speed-label">Kecepatan</span>
+              <button type="button" class="sn-circle-disc speed-btn is-active" data-speed="1" aria-pressed="true">1.0x</button>
+              <button type="button" class="sn-circle-disc speed-btn" data-speed="1.25" aria-pressed="false">1.25x</button>
+              <button type="button" class="sn-circle-disc speed-btn" data-speed="1.5" aria-pressed="false">1.5x</button>
+            </div>
+
+            <dl class="sn-spec-list">
+              <div class="sn-spec-list__row">
+                <dt>Lokasi Kampus</dt>
+                <dd>Semarang &amp; PSDKU Kediri</dd>
+              </div>
+              <div class="sn-spec-list__row">
+                <dt>Komposer</dt>
+                <dd>Usman Sudibyo</dd>
+              </div>
+              <div class="sn-spec-list__row">
+                <dt>Format Arsip</dt>
+                <dd>HTML5 MP4 (H.264)</dd>
+              </div>
+              <div class="sn-spec-list__row">
+                <dt>Motto Institusi</dt>
+                <dd>For a Better Future</dd>
+              </div>
+            </dl>
+
+            <div class="sn-disclosure">
+              <button type="button" class="sn-disclosure__trigger" id="transcriptToggleBtn" aria-expanded="false" aria-controls="transcriptPanel">
+                <span>Catatan Arsip Audiovisual</span>
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="square" aria-hidden="true">
+                  <line x1="3" y1="8" x2="13" y2="8"></line>
+                  <line id="transcriptPlusVert" x1="8" y1="3" x2="8" y2="13"></line>
+                </svg>
+              </button>
+              <div id="transcriptPanel" class="sn-disclosure__panel hidden">
+                Rekaman Hymne Dian Nuswantoro didigitalisasi sebagai dokumentasi seremoni resmi kampus. Gunakan tombol kecepatan di atas untuk meninjau irama atau menyelaraskan referensi paduan suara mahasiswa.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Band 5: Academic Directory & Open Hairline Program Table -->
+    <section class="sn-section" id="profil" aria-labelledby="directoryHeading">
+      <div class="sn-container">
+        <div class="sn-section-head">
+          <h2 id="directoryHeading" class="sn-section-title">Direktori Akademik &amp; Program Studi</h2>
+          <span class="sn-ui-micro sn-section-meta">Fakultas Teknologi Cerdas (FTC) &amp; Lintas Fakultas</span>
+        </div>
+
+        <div class="sn-directory-grid">
+          <div class="sn-directory-profile">
+            <h3>Profil Singkat Universitas</h3>
+            <p>
+              Berdiri sejak 13 November 1990 di Kota Semarang, Universitas Dian Nuswantoro memadukan ilmu pengetahuan, teknologi, dan kewirausahaan melalui Fakultas Teknologi Cerdas (FTC), Ekonomi &amp; Bisnis, Teknik, Kesehatan, serta Ilmu Budaya.
+            </p>
+            <a href="https://id.wikipedia.org/wiki/Universitas_Dian_Nuswantoro" target="_blank" rel="noopener noreferrer" class="sn-text-link">
+              <span>Referensi Institusi</span>
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="square" aria-hidden="true">
+                <line x1="3" y1="13" x2="13" y2="3"></line>
+                <polyline points="5,3 13,3 13,11"></polyline>
+              </svg>
+            </a>
+          </div>
+
+          <div class="sn-directory-table-wrap">
+            <h3>Program Studi Unggulan</h3>
+            <div class="sn-table-scroll">
+              <table class="sn-ledger-table">
+                <thead>
+                  <tr>
+                    <th scope="col">No</th>
+                    <th scope="col">Program Studi</th>
+                    <th scope="col">Fakultas</th>
+                    <th scope="col">Jenjang</th>
+                    <th scope="col">Gelar</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="sn-ledger-num">01</td>
+                    <td>Sistem Informasi</td>
+                    <td>Fakultas Teknologi Cerdas (FTC)</td>
+                    <td>Sarjana (S1)</td>
+                    <td>S.Kom</td>
+                  </tr>
+                  <tr>
+                    <td class="sn-ledger-num">02</td>
+                    <td>Teknik Informatika</td>
+                    <td>Fakultas Teknologi Cerdas (FTC)</td>
+                    <td>Sarjana (S1)</td>
+                    <td>S.Kom</td>
+                  </tr>
+                  <tr>
+                    <td class="sn-ledger-num">03</td>
+                    <td>Desain Komunikasi Visual</td>
+                    <td>Fakultas Teknologi Cerdas (FTC)</td>
+                    <td>Sarjana (S1)</td>
+                    <td>S.Ds</td>
+                  </tr>
+                  <tr>
+                    <td class="sn-ledger-num">04</td>
+                    <td>Manajemen</td>
+                    <td>Ekonomi &amp; Bisnis</td>
+                    <td>Sarjana (S1)</td>
+                    <td>S.M</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Band 6: Full-Width Sunburst Yellow (#F8D028) Weekly Campus Dispatch Strip -->
+    <section class="sn-solar-dispatch" data-surface="solar" aria-labelledby="dispatchHeading">
+      <div class="sn-container sn-solar-dispatch__grid">
+        <div>
+          <h2 id="dispatchHeading" class="sn-solar-dispatch__title">Buletin Mingguan Kampus</h2>
+          <p class="sn-solar-dispatch__desc">
+            Rangkuman riset Fakultas Teknologi Cerdas (FTC), jadwal kuliah umum, dan sorotan prestasi mahasiswa setiap Senin pagi. Anda juga dapat mengirimkan liputan atau pertanyaan akademik langsung ke meja redaksi.
+          </p>
+        </div>
+
+        <form class="sn-dispatch-form" id="weeklyDispatchForm" novalidate>
+          <div class="sn-dispatch-form__row">
+            <div class="sn-dispatch-input-wrap">
+              <label for="dispatchEmail">Email Kampus atau Pribadi</label>
+              <input type="email" id="dispatchEmail" name="email" class="sn-dispatch-input" placeholder="nama@mhs.dinus.ac.id" required>
+            </div>
+            <button type="submit" class="sn-btn sn-btn--ink">Daftar Buletin</button>
+          </div>
+          <div class="sn-dispatch-form__row">
+            <p class="sn-dispatch-status" id="dispatchStatus" role="status" aria-live="polite"></p>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="sn-btn sn-btn--white" id="openDrawerBtn">Panel Kiriman Cepat</button>
+              <a href="konsultasi.html" class="sn-btn sn-btn--ink">
+                <span>Halaman Konsultasi</span>
+                <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="square" aria-hidden="true">
+                  <line x1="3" y1="13" x2="13" y2="3"></line>
+                  <polyline points="5,3 13,3 13,11"></polyline>
+                </svg>
+              </a>
+            </div>
+          </div>
+        </form>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="container site-footer__inner">
-      <div>
-        <strong>UDINUS Dispatch</strong> · Portal Berita &amp; Multimedia Kampus
+  <footer class="sn-footer">
+    <div class="sn-container sn-footer__inner">
+      <div class="sn-footer__brand">
+        <span class="sn-brand__serif">UDINUS</span>
+        <span class="sn-solar-mark" aria-hidden="true"></span>
+        <span class="sn-ui-micro">Portal Berita &amp; Multimedia Kampus</span>
       </div>
-      <div class="mono-meta">
-        &copy; 2025 · A12.2024.07163 · Sultan Hafidz
+      <div class="sn-footer__links">
+        <a href="index.html">Newsroom</a>
+        <a href="berita.html">Arsip Berita</a>
+        <a href="konsultasi.html">Konsultasi</a>
+      </div>
+      <div class="sn-footer__colophon">
+        Muhammad Sultan Hafidz Herawan · A12.2024.07163 · S1 Sistem Informasi · Fakultas Teknologi Cerdas (FTC) · UDINUS
       </div>
     </div>
   </footer>
 
-  <!-- Article Reader Modal -->
-  <div class="modal-backdrop hidden" id="readerModal" role="dialog" aria-modal="true" aria-labelledby="readerTitle">
-    <div class="modal-sheet">
-      <div class="modal-sheet__bar">
-        <div class="modal-sheet__meta-left">
-          <span class="tag" id="readerCategory">CATEGORY</span>
-          <span class="mono-meta" id="readerReadTime">4 min read</span>
+  <!-- Article Quick-Reader Modal -->
+  <div class="sn-backdrop hidden" id="readerModal" role="dialog" aria-modal="true" aria-labelledby="readerTitle">
+    <div class="sn-modal-sheet">
+      <div class="sn-modal-sheet__bar">
+        <div class="sn-meta-cluster">
+          <span class="sn-category-chip sn-category-chip--solar" id="readerCategory">KATEGORI</span>
+          <span id="readerReadTime">2 mnt baca</span>
         </div>
-        <button type="button" class="icon-close" id="closeReaderBtn" aria-label="Tutup pembaca artikel">&times;</button>
+        <button type="button" class="sn-icon-btn" id="closeReaderBtn" aria-label="Tutup pembaca artikel">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="square" aria-hidden="true">
+            <line x1="5" y1="5" x2="19" y2="19"></line>
+            <line x1="19" y1="5" x2="5" y2="19"></line>
+          </svg>
+        </button>
       </div>
-      <article class="reader-body">
-        <h2 id="readerTitle">Judul Artikel</h2>
-        <div class="reader-byline mono-meta" id="readerByline">Oleh Redaksi · Tanggal</div>
-        <div class="reader-hero" id="readerHero"></div>
-        <div class="reader-paragraphs" id="readerContent"></div>
+      <article class="sn-modal-sheet__body">
+        <h2 class="sn-modal-sheet__title" id="readerTitle">Judul Artikel</h2>
+        <div class="sn-modal-sheet__byline sn-ui-micro sn-section-meta" id="readerByline">Oleh Redaksi · Tanggal</div>
+        <div class="sn-modal-sheet__hero" id="readerHero"></div>
+        <div class="sn-modal-sheet__prose" id="readerContent"></div>
       </article>
-      <div class="modal-sheet__footer">
-        <button type="button" class="btn btn--outline" id="readerBookmarkBtn">Simpan Artikel</button>
-        <button type="button" class="btn btn--primary" id="readerShareBtn">Salin Tautan</button>
+      <div class="sn-modal-sheet__footer">
+        <div class="sn-lead-story__actions">
+          <button type="button" class="sn-btn sn-btn--ghost" id="readerBookmarkBtn">Simpan Artikel</button>
+          <button type="button" class="sn-btn sn-btn--ink" id="readerShareBtn">Salin Tautan</button>
+        </div>
+        <a href="berita.html" class="sn-text-link" id="readerFullPageLink">
+          <span>Buka Halaman Penuh</span>
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="square" aria-hidden="true">
+            <line x1="3" y1="13" x2="13" y2="3"></line>
+            <polyline points="5,3 13,3 13,11"></polyline>
+          </svg>
+        </a>
       </div>
     </div>
   </div>
 
-  <!-- Editorial Submission / Konsultasi Drawer -->
-  <div class="drawer-backdrop hidden" id="submissionDrawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
-    <aside class="drawer-panel">
-      <div class="drawer-panel__head">
-        <div>
-          <span class="mono-meta">MEJA REDAKSI &amp; LAYANAN</span>
-          <h2 id="drawerTitle">Kirim Naskah atau Konsultasi</h2>
-        </div>
-        <button type="button" class="icon-close" id="closeDrawerBtn" aria-label="Tutup panel konsultasi">&times;</button>
+  <!-- Editorial Submission / Consultation Tri-Band Drawer -->
+  <div class="sn-backdrop sn-backdrop--drawer hidden" id="submissionDrawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+    <aside class="sn-drawer">
+      <div class="sn-drawer__head">
+        <h2 id="drawerTitle">Kirim Naskah &amp; Konsultasi</h2>
+        <button type="button" class="sn-icon-btn" id="closeDrawerBtn" aria-label="Tutup panel kiriman">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="square" aria-hidden="true">
+            <line x1="5" y1="5" x2="19" y2="19"></line>
+            <line x1="19" y1="5" x2="5" y2="19"></line>
+          </svg>
+        </button>
       </div>
 
-      <form id="submissionForm" class="submission-form" novalidate>
-        <div class="form-field">
-          <label for="subName">Nama Lengkap</label>
-          <input type="text" id="subName" name="nama" placeholder="Contoh: Sultan Hafidz" required>
-        </div>
-        <div class="form-row">
-          <div class="form-field">
-            <label for="subNim">NIM / ID Penulis</label>
-            <input type="text" id="subNim" name="nim" placeholder="A12.2024.07163" required>
-          </div>
-          <div class="form-field">
-            <label for="subTopic">Kategori / Topik</label>
-            <select id="subTopic" name="topik">
-              <option value="Liputan Campus Tech">Liputan Campus Tech</option>
-              <option value="Rilis Riset & AI">Rilis Riset &amp; AI</option>
-              <option value="Konsultasi Akademik">Konsultasi Akademik</option>
-              <option value="Beasiswa & Kemahasiswaan">Beasiswa &amp; Kemahasiswaan</option>
-            </select>
-          </div>
-        </div>
-        <div class="form-field">
-          <label for="subEmail">Email Kampus / Aktif</label>
-          <input type="email" id="subEmail" name="email" placeholder="nama@mhs.dinus.ac.id" required>
-        </div>
-        <div class="form-field">
-          <label for="subMessage">Ringkasan Naskah / Pertanyaan</label>
-          <textarea id="subMessage" name="pesan" rows="4" placeholder="Tuliskan detail liputan, agenda kegiatan, atau pertanyaan konsultasi..." required></textarea>
-        </div>
-        <button type="submit" class="btn btn--primary btn--full">Kirim ke Meja Redaksi</button>
-      </form>
+      <div class="sn-drawer__body">
+        <div id="drawerErrorBox" class="sn-error-summary hidden" role="alert" tabindex="-1"></div>
 
-      <div class="submission-history">
-        <div class="submission-history__head">
-          <span class="mono-meta">RIWAYAT KIRIMAN LOKAL</span>
-          <button type="button" class="link-btn" id="clearSubmissionsBtn">Bersihkan</button>
+        <form id="submissionForm" class="sn-form" novalidate>
+          <div class="sn-field">
+            <label for="subName">Nama Lengkap</label>
+            <input type="text" id="subName" name="nama" class="sn-input" placeholder="Contoh: Muhammad Sultan Hafidz" required>
+          </div>
+          <div class="sn-form-row">
+            <div class="sn-field">
+              <label for="subNim">NIM / ID Penulis</label>
+              <input type="text" id="subNim" name="nim" class="sn-input" placeholder="A12.2024.07163" required>
+            </div>
+            <div class="sn-field">
+              <label for="subTopic">Kategori / Topik</label>
+              <select id="subTopic" name="topik" class="sn-input">
+                <option value="Liputan Campus Tech">Liputan Campus Tech</option>
+                <option value="Rilis Riset & AI">Rilis Riset &amp; AI</option>
+                <option value="Konsultasi Akademik">Konsultasi Akademik</option>
+                <option value="Beasiswa & Kemahasiswaan">Beasiswa &amp; Kemahasiswaan</option>
+              </select>
+            </div>
+          </div>
+          <div class="sn-field">
+            <label for="subEmail">Email Kampus / Aktif</label>
+            <input type="email" id="subEmail" name="email" class="sn-input" placeholder="nama@mhs.dinus.ac.id" required>
+          </div>
+          <div class="sn-field">
+            <label for="subMessage">Ringkasan Naskah / Pertanyaan</label>
+            <textarea id="subMessage" name="pesan" rows="4" class="sn-input" placeholder="Tuliskan detail liputan, agenda kegiatan, atau pertanyaan konsultasi..." required></textarea>
+          </div>
+        </form>
+
+        <div class="sn-drawer__history">
+          <div class="sn-drawer__history-head">
+            <span class="sn-ui-micro sn-section-meta">Riwayat Kiriman Lokal</span>
+            <button type="button" class="sn-inline-action" id="clearSubmissionsBtn">Bersihkan</button>
+          </div>
+          <ul id="submissionList" class="sn-drawer-list"></ul>
         </div>
-        <ul id="submissionList" class="submission-list"></ul>
       </div>
+
+      <div class="sn-triband__summary">
+        <div class="sn-triband__row">
+          <span>Meja Layanan</span>
+          <strong>Redaksi FTC UDINUS</strong>
+        </div>
+        <div class="sn-triband__row">
+          <span>Penyimpanan</span>
+          <strong>Lokal Browser</strong>
+        </div>
+        <div class="sn-triband__total">
+          <span>Total Antrean</span>
+          <span id="drawerQueueTotal">00 BERKAS</span>
+        </div>
+      </div>
+      <button type="submit" form="submissionForm" class="sn-triband__cta">
+        <span>Kirim ke Meja Redaksi</span>
+      </button>
     </aside>
   </div>
 
-  <div class="toast hidden" id="toastNotice" role="status" aria-live="polite"></div>
+  <div class="sn-toast hidden" id="toastNotice" role="status" aria-live="polite"></div>
 
   <script src="app.js"></script>
 </body>

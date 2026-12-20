@@ -3,103 +3,245 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Layanan Konsultasi — UDINUS Dispatch</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23141413'/%3E%3Ctext x='6' y='23' font-size='18' font-family='serif' fill='%23f6f4ef'%3EU%3C/text%3E%3C/svg%3E">
+  <title>Layanan Konsultasi | UDINUS Dispatch</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230A0A0A'/%3E%3Ccircle cx='16' cy='16' r='8' fill='%23F8D028'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,700;1,6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..600&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
-<body>
-  <div class="edition-strip">
-    <div class="container edition-strip__inner">
-      <span class="mono-meta">MEJA LAYANAN &amp; REDAKSI · UDINUS</span>
-      <div class="edition-strip__links">
-        <a href="index.html">← Kembali ke Newsroom</a>
-        <a href="berita.html">Arsip Berita</a>
-      </div>
-    </div>
-  </div>
+<body data-page="konsultasi">
+  <a href="#mainContent" class="sn-skip-link">Langsung ke formulir konsultasi</a>
 
-  <header class="masthead">
-    <div class="container masthead__inner">
-      <div class="masthead__brand">
-        <span class="masthead__kicker">Universitas Dian Nuswantoro</span>
-        <h1 class="masthead__title">KONSULTASI MAHASISWA</h1>
-        <p class="masthead__subtitle">Formulir pengajuan pertanyaan akademik, kemahasiswaan, beasiswa, dan kiriman berita</p>
-      </div>
-      <div class="masthead__actions">
-        <a class="btn btn--outline" href="index.html">Beranda Newsroom</a>
+  <header class="sn-masthead">
+    <div class="sn-container sn-masthead__bar">
+      <a href="index.html" class="sn-brand" aria-label="UDINUS Dispatch Beranda">
+        <span class="sn-brand__serif">UDINUS</span>
+        <span class="sn-solar-mark" aria-hidden="true"></span>
+        <span class="sn-brand__sans">DISPATCH</span>
+      </a>
+
+      <nav class="sn-nav" aria-label="Navigasi Utama">
+        <a href="index.html" class="sn-nav__link">Newsroom</a>
+        <a href="berita.html" class="sn-nav__link">Arsip Berita</a>
+        <a href="konsultasi.html" class="sn-nav__link" aria-current="page">
+          <span class="sn-dot sn-dot--solar" aria-hidden="true"></span>
+          <span>Konsultasi</span>
+        </a>
+      </nav>
+
+      <div class="sn-masthead__actions">
+        <a href="#riwayatAntrean" class="sn-btn sn-btn--ghost">
+          <span>Antrean</span>
+          <span class="sn-count-disc" id="headerQueueCount">0</span>
+        </a>
+        <a href="berita.html" class="sn-btn sn-btn--ink">Arsip Berita</a>
       </div>
     </div>
   </header>
 
-  <main class="container subpage-wrap">
-    <div class="subpage-card">
-      <h2 style="font-family:var(--font-serif);margin-top:0;">Formulir Konsultasi &amp; Kiriman Redaksi</h2>
-      <p style="color:var(--ink-secondary);margin-bottom:1.25rem;">
-        Data pengajuan tersimpan aman di penyimpanan lokal browser Anda sebagai bukti antrean konsultasi.
-      </p>
+  <main id="mainContent">
+    <!-- Phi 61.8% Form Workspace : 38.2% Tri-Band Confirmation Summary -->
+    <section class="sn-consult-section" aria-labelledby="consultHeading">
+      <div class="sn-container">
+        <div class="sn-consult-head">
+          <h1 id="consultHeading" class="sn-page-h1">Konsultasi &amp; Meja Redaksi</h1>
+          <p class="sn-page-lead">
+            Ajukan pertanyaan akademik, kemahasiswaan, beasiswa, atau kirimkan draf berita kegiatan Fakultas Teknologi Cerdas (FTC) UDINUS. Setiap berkas dicatat otomatis ke riwayat lokal dan sinkron dengan panel redaksi Newsroom.
+          </p>
+        </div>
 
-      <form id="konsultasiPageForm" class="submission-form">
-        <div class="form-field">
-          <label for="kNama">Nama Lengkap</label>
-          <input type="text" id="kNama" name="nama" placeholder="Nama lengkap mahasiswa" required>
-        </div>
-        <div class="form-row">
-          <div class="form-field">
-            <label for="kNim">NIM</label>
-            <input type="text" id="kNim" name="nim" placeholder="A12.2024.07163" required>
+        <div class="sn-phi-grid">
+          <!-- Left 61.8%: Architectural Underline Form -->
+          <div>
+            <div id="formErrorSummary" class="sn-error-summary hidden" role="alert" tabindex="-1"></div>
+
+            <form id="konsultasiPageForm" class="sn-form" novalidate>
+              <div class="sn-field">
+                <label for="kNama">Nama Lengkap</label>
+                <input type="text" id="kNama" name="nama" class="sn-input" placeholder="Contoh: Muhammad Sultan Hafidz Herawan" required aria-describedby="kNamaError">
+                <p class="sn-field-error" id="kNamaError" aria-live="polite"></p>
+              </div>
+
+              <div class="sn-form-row">
+                <div class="sn-field">
+                  <label for="kNim">NIM / ID Mahasiswa</label>
+                  <input type="text" id="kNim" name="nim" class="sn-input" placeholder="A12.2024.07163" required aria-describedby="kNimError">
+                  <p class="sn-field-error" id="kNimError" aria-live="polite"></p>
+                </div>
+
+                <div class="sn-field">
+                  <label for="kTopik">Topik Layanan</label>
+                  <select id="kTopik" name="topik" class="sn-input">
+                    <option value="Akademik">Akademik &amp; Perwalian FTC</option>
+                    <option value="Kemahasiswaan">Kemahasiswaan &amp; UKM</option>
+                    <option value="Beasiswa">Beasiswa &amp; Prestasi</option>
+                    <option value="Kiriman Berita Kampus">Kiriman Berita Kampus</option>
+                    <option value="Lainnya">Lainnya</option>
+                  </select>
+                  <p class="sn-field-error" id="kTopikError" aria-live="polite"></p>
+                </div>
+              </div>
+
+              <div class="sn-form-row">
+                <div class="sn-field">
+                  <label for="kEmail">Email Kampus atau Aktif</label>
+                  <input type="email" id="kEmail" name="email" class="sn-input" placeholder="nama@mhs.dinus.ac.id" required aria-describedby="kEmailError">
+                  <p class="sn-field-error" id="kEmailError" aria-live="polite"></p>
+                </div>
+
+                <div class="sn-field">
+                  <label for="kPrioritasSelect">Skala Prioritas</label>
+                  <select id="kPrioritasSelect" name="prioritas" class="sn-input">
+                    <option value="Reguler">Reguler (1 Hari Kerja)</option>
+                    <option value="Prioritas">Prioritas Tenggat (4 Jam Kerja)</option>
+                  </select>
+                  <p class="sn-field-error" aria-hidden="true"></p>
+                </div>
+              </div>
+
+              <div class="sn-field">
+                <div class="sn-field__top">
+                  <label for="kPesan">Isi Pesan atau Ringkasan Naskah</label>
+                  <span class="sn-field__counter" id="kPesanCounter">0 / 600 karakter</span>
+                </div>
+                <textarea id="kPesan" name="pesan" rows="5" maxlength="600" class="sn-input" placeholder="Tuliskan pertanyaan akademik, kronologi acara, atau detail liputan kampus secara ringkas..." required aria-describedby="kPesanError"></textarea>
+                <p class="sn-field-error" id="kPesanError" aria-live="polite"></p>
+              </div>
+
+              <div class="sn-form-foot-actions">
+                <span class="sn-ui-micro sn-section-meta">Data disimpan lokal pada browser Anda</span>
+                <button type="button" class="sn-btn sn-btn--ghost" id="resetConsultFormBtn">Kosongkan Formulir</button>
+              </div>
+            </form>
           </div>
-          <div class="form-field">
-            <label for="kTopik">Topik Konsultasi</label>
-            <select id="kTopik" name="topik">
-              <option value="Akademik">Akademik</option>
-              <option value="Kemahasiswaan">Kemahasiswaan</option>
-              <option value="Beasiswa">Beasiswa</option>
-              <option value="Lainnya">Lainnya</option>
-            </select>
+
+          <!-- Right 38.2%: Signature SOLAR NOIR Tri-Band Confirmation Slab -->
+          <aside class="sn-triband" aria-labelledby="tribandSummaryHeading">
+            <div class="sn-triband__body">
+              <div class="sn-triband__head">
+                <h2 id="tribandSummaryHeading">Ringkasan Berkas</h2>
+                <span class="sn-status-pill" id="previewStatusPill">
+                  <span class="sn-dot sn-dot--solar" aria-hidden="true"></span>
+                  <span id="previewStatusText">Draf</span>
+                </span>
+              </div>
+
+              <div id="confirmationTicket" class="sn-ticket-box hidden" role="status" aria-live="polite">
+                <p class="sn-ticket-box__code" id="ticketCode">FTC-2025-001</p>
+                <p class="sn-ticket-box__msg" id="ticketMessage">Pengajuan berhasil dicatat ke riwayat lokal dan sinkron dengan Newsroom.</p>
+              </div>
+
+              <dl class="sn-preview-dl">
+                <div class="sn-preview-dl__row">
+                  <dt>Pemohon</dt>
+                  <dd id="previewNama">Belum diisi</dd>
+                </div>
+                <div class="sn-preview-dl__row">
+                  <dt>NIM</dt>
+                  <dd id="previewNim">Belum diisi</dd>
+                </div>
+                <div class="sn-preview-dl__row">
+                  <dt>Topik</dt>
+                  <dd id="previewTopik">Akademik</dd>
+                </div>
+                <div class="sn-preview-dl__row">
+                  <dt>Kontak</dt>
+                  <dd id="previewEmail">Belum diisi</dd>
+                </div>
+              </dl>
+            </div>
+
+            <div class="sn-triband__summary">
+              <div class="sn-triband__row">
+                <span>Unit Tujuan</span>
+                <strong>Meja FTC UDINUS</strong>
+              </div>
+              <div class="sn-triband__row">
+                <span>Estimasi Balas</span>
+                <strong id="previewSla">1 Hari Kerja</strong>
+              </div>
+              <div class="sn-triband__row">
+                <span>Sinkronisasi</span>
+                <strong>Newsroom Lokal</strong>
+              </div>
+              <div class="sn-triband__total">
+                <span>Total Antrean</span>
+                <span id="tribandQueueCount">00 BERKAS</span>
+              </div>
+            </div>
+
+            <button type="submit" form="konsultasiPageForm" class="sn-triband__cta">
+              <span>Kirim Konsultasi</span>
+            </button>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Local Queue Ledger (Open Horizontal 1px Hairline Rows) -->
+    <section class="sn-section" id="riwayatAntrean" aria-labelledby="queueHeading">
+      <div class="sn-container">
+        <div class="sn-section-head">
+          <h2 id="queueHeading" class="sn-section-title">Riwayat Antrean Lokal</h2>
+          <button type="button" class="sn-btn sn-btn--ghost" id="clearPageQueueBtn">Bersihkan Riwayat</button>
+        </div>
+
+        <ol class="sn-queue-list" id="pageQueueList"></ol>
+
+        <div class="sn-empty-state hidden" id="queueEmptyState">
+          <div class="sn-ring-emblem" aria-hidden="true"></div>
+          <h3 class="sn-empty-state__title">Belum ada berkas konsultasi</h3>
+          <p class="sn-empty-state__desc">
+            Lengkapi formulir di atas lalu tekan Kirim Konsultasi. Nomor tiket dan salinan pengajuan akan langsung muncul pada daftar ini serta pada panel Newsroom.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stone Mist Service Desk Colophon -->
+    <section class="sn-stone-band" data-surface="stone" aria-label="Informasi Meja Layanan">
+      <div class="sn-container sn-desk-grid">
+        <div class="sn-desk-col">
+          <h3>Jam Layanan Akademik</h3>
+          <p>Senin sampai Jumat, pukul 08.00 hingga 16.00 WIB. Pengajuan di luar jam kerja diproses pada hari operasional berikutnya.</p>
+        </div>
+        <div class="sn-desk-col">
+          <h3>Redaksi FTC UDINUS</h3>
+          <p>Menerima rilis kegiatan mahasiswa, dokumentasi prestasi, dan liputan proyek riset Fakultas Teknologi Cerdas (FTC).</p>
+        </div>
+        <div class="sn-desk-col">
+          <h3>Navigasi Cepat</h3>
+          <p>Kembali ke laporan utama broadsheet atau telusuri edisi lengkap melalui tautan arsip berikut.</p>
+          <div style="display:flex;gap:16px;margin-top:8px;">
+            <a href="index.html" class="sn-text-link">Newsroom</a>
+            <a href="berita.html" class="sn-text-link">Arsip Berita</a>
           </div>
         </div>
-        <div class="form-field">
-          <label for="kEmail">Email</label>
-          <input type="email" id="kEmail" name="email" placeholder="email@mhs.dinus.ac.id" required>
-        </div>
-        <div class="form-field">
-          <label for="kPesan">Isi Pesan</label>
-          <textarea id="kPesan" name="pesan" rows="5" placeholder="Tuliskan pertanyaan atau pengajuan konsultasi..." required></textarea>
-        </div>
-        <button type="submit" class="btn btn--primary">Kirim Konsultasi</button>
-      </form>
-      <p id="kStatus" class="mono-meta" style="margin-top:1rem;"></p>
-    </div>
+      </div>
+    </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="container site-footer__inner">
-      <strong>UDINUS Dispatch</strong>
-      <span class="mono-meta">&copy; 2025 · A12.2024.07163 · Sultan Hafidz</span>
+  <footer class="sn-footer">
+    <div class="sn-container sn-footer__inner">
+      <div class="sn-footer__brand">
+        <span class="sn-brand__serif">UDINUS</span>
+        <span class="sn-solar-mark" aria-hidden="true"></span>
+        <span class="sn-ui-micro">Meja Konsultasi &amp; Redaksi</span>
+      </div>
+      <div class="sn-footer__links">
+        <a href="index.html">Newsroom</a>
+        <a href="berita.html">Arsip Berita</a>
+        <a href="konsultasi.html">Konsultasi</a>
+      </div>
+      <div class="sn-footer__colophon">
+        Muhammad Sultan Hafidz Herawan · A12.2024.07163 · S1 Sistem Informasi · Fakultas Teknologi Cerdas (FTC) · UDINUS
+      </div>
     </div>
   </footer>
 
-  <script>
-    document.getElementById('konsultasiPageForm').addEventListener('submit', function (e) {
-      e.preventDefault();
-      const key = 'udinus_dispatch_submissions_v1';
-      let list = [];
-      try { list = JSON.parse(localStorage.getItem(key) || '[]'); } catch {}
-      list.unshift({
-        nama: this.nama.value.trim(),
-        nim: this.nim.value.trim(),
-        topik: this.topik.value,
-        email: this.email.value.trim(),
-        pesan: this.pesan.value.trim(),
-        timestamp: new Date().toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' })
-      });
-      try { localStorage.setItem(key, JSON.stringify(list.slice(0, 8))); } catch {}
-      document.getElementById('kStatus').textContent = 'Konsultasi berhasil dicatat ke riwayat lokal. Anda dapat melihatnya di drawer Newsroom.';
-      this.reset();
-    });
-  </script>
+  <div class="sn-toast hidden" id="toastNotice" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
 </body>
 </html>
