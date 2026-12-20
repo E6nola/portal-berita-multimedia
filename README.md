@@ -1,32 +1,34 @@
-﻿# UDINUS Dispatch — Portal Berita & Multimedia Kampus
+﻿# UDINUS Dispatch | Portal Berita & Multimedia Kampus
 
-Portal berita institusi kampus bergaya editorial *Swiss broadsheet* dengan filter kategori interaktif, pencarian judul langsung, pembaca artikel modal dengan estimasi waktu baca dan *bookmark*, pemutar video dokumenter HTML5, serta laci pengajuan naskah/konsultasi daring.
-
-## Live Demo
-
-- **GitHub Pages**: https://e6nola.github.io/portal-berita-multimedia/
+Portal berita institusi Universitas Dian Nuswantoro dan Fakultas Teknologi Cerdas (FTC) bergaya editorial *Swiss broadsheet* dengan sistem visual **SOLAR NOIR** (`#F8D028`, `#FFFFFF`, `#0A0A0A`, `#DFE1DD`, `#ECEEE9`), tipografi `Bodoni Moda` dan `Jost`, filter kategori interaktif, pencarian judul langsung, pembaca artikel panjang, pemutar video dokumenter HTML5, serta meja konsultasi dan kiriman naskah daring.
 
 ## Fitur Utama
 
-- **Swiss Broadsheet Newsroom**: Tata letak laporan utama (*featured lead story*) dan grid editorial multi-kolom responsif (`1440x900` desktop hingga `390x844` mobile).
-- **Filter & Pencarian Instan**: Filter kategori (`All`, `Campus Tech`, `Data & AI`, `Systems`, `Events`), pencarian judul/penulis secara langsung, serta mode tampilan artikel tersimpan.
-- **Article Reader Modal**: Tampilan baca penuh dengan estimasi waktu baca, penyalin tautan, dan penanda *bookmark* tersimpan di `localStorage`.
-- **Multimedia Spotlight**: Pemutar video HTML5 terintegrasi (`video/Hymne Dian Nuswantoro - Usman Sudibyo (144p, h264).mp4`) lengkap dengan kontrol kecepatan putar (`1.0x`, `1.25x`, `1.5x`).
-- **Editorial Submission & Konsultasi**: Laci pengajuan naskah/konsultasi di halaman utama (`index.html`) serta halaman khusus `konsultasi.html` dan arsip `berita.html`.
+- **Swiss Broadsheet Newsroom (`index.html`)**: Komposisi Phi `61.8% : 38.2%` yang memadukan laporan utama berfoto tajam `0px` dengan indeks berita bernomor `01..04`, grid editorial 3 kolom bergaris tipis `1px`, pita kutipan redaksi berlatar *Stone Mist*, direktori program studi, dan strip buletin mingguan kampus.
+- **Filter, Pencarian & Daftar Simpan**: Filter kategori (`Semua`, `Campus Tech`, `Data & AI`, `Systems`, `Events`), pencarian judul atau penulis secara langsung, pembaca cepat modal, serta penanda simpan yang tersinkronisasi melalui `localStorage`.
+- **Arsip & Pembaca Artikel Panjang (`berita.html`)**: Tata letak majalah editorial `2 / 7 / 3` dengan bilah progres baca, indeks edisi tempel, ukuran teks baca (`S / M / L`), kolom prosa terukur (`<= 65ch`), kutipan redaksi, dan seluruh arsip berita kampus.
+- **Meja Konsultasi & Ringkasan Tri-Band (`konsultasi.html`)**: Formulir konsultasi akademik dan kiriman liputan bergaya garis bawah arsitektural dengan validasi aksesibel, pratinjau langsung, ringkasan konfirmasi *Tri-Band* lengkap dengan nomor tiket, serta riwayat antrean lokal yang sinkron dengan panel Newsroom.
+- **Arsip Multimedia HTML5**: Pemutar video dokumenter *Hymne Universitas Dian Nuswantoro* (`video/Hymne Dian Nuswantoro - Usman Sudibyo (144p, h264).mp4`) dengan kontrol kecepatan putar (`1.0x`, `1.25x`, `1.5x`) dan catatan arsip.
 
 ## Struktur Berkas
 
 ```text
 portal-berita-multimedia/
-├── index.html          # Halaman utama newsroom & multimedia spotlight
-├── styles.css          # Sistem desain broadsheet responsif
-├── app.js              # Logika filter, pencarian, reader modal, bookmark & konsultasi
-├── berita.html         # Arsip berita kampus
-├── konsultasi.html     # Halaman formulir konsultasi mahasiswa
-├── img/                # Aset foto kampus
+├── index.html          # Halaman utama newsroom, multimedia spotlight & direktori FTC
+├── berita.html         # Pembaca artikel panjang & arsip berita kampus
+├── konsultasi.html     # Halaman formulir konsultasi mahasiswa & ringkasan antrean
+├── styles.css          # Stylesheet terpadu SOLAR NOIR responsif lintas halaman
+├── app.js              # Logika filter, pencarian, reader, bookmark, arsip & konsultasi
+├── img/                # Aset fotografi kampus
 └── video/              # Aset video Hymne UDINUS (MP4)
 ```
 
 ## Menjalankan Secara Lokal
 
-Buka proyek melalui server HTTP statis (misalnya `python -m http.server 8000`) lalu kunjungi `http://localhost:8000/`.
+Jalankan server HTTP statis pada direktori proyek lalu buka melalui browser:
+
+```bash
+python -m http.server 8000
+```
+
+Kunjungi `http://localhost:8000/index.html`, `http://localhost:8000/berita.html`, atau `http://localhost:8000/konsultasi.html`.
