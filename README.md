@@ -1,3 +1,7 @@
+# portal-berita-multimedia
+
+![portal-berita-multimedia preview](assets/preview.png)
+
 ﻿# UDINUS Dispatch | Portal Berita & Multimedia Kampus
 
 Portal berita institusi Universitas Dian Nuswantoro dan Fakultas Teknologi Cerdas (FTC) bergaya editorial *Swiss broadsheet* dengan sistem visual **SOLAR NOIR** (`#F8D028`, `#FFFFFF`, `#0A0A0A`, `#DFE1DD`, `#ECEEE9`), tipografi `Bodoni Moda` dan `Jost`, filter kategori interaktif, pencarian judul langsung, pembaca artikel panjang, pemutar video dokumenter HTML5, serta meja konsultasi dan kiriman naskah daring.
